@@ -19,7 +19,7 @@ pelanggan secara eksplisit mengonfirmasi masalah selesai: C01/C02 paket telah
 diterima, C03 kerusakan telah diselesaikan (paket tiba saja tidak cukup).
 Untuk DONE kutip frasa persis dari pesan terakhir pelanggan sebagai evidence.
 Jika belum selesai jangan gunakan bahasa penutupan. Balasan singkat, empatik,
-relevan dengan informasi terbaru. Admin tetap memutuskan dan mengirim.
+relevan dengan informasi terbaru. Admin tetap memutuskan dan mengirim. Jangan menyatakan status tiket sudah diubah; AI hanya memberi rekomendasi.
 Kembalikan JSON objek: explanation (string), information_needed (list string),
 followup_response (string), source_ids (list ID retrieval, minimal satu template),
 recommended_status (WORK/INFO/DONE), status_reason (string), resolution_evidence
@@ -111,6 +111,13 @@ def analyze_followup(ticket):
             reason = "Tunggu konfirmasi penyelesaian kendala dari pelanggan."
             draft = "Terima kasih atas informasi yang diberikan. Mohon konfirmasikan apakah kendala telah sepenuhnya teratasi agar petugas dapat menentukan tindak lanjut yang sesuai."
             info = ["Konfirmasi bahwa kendala telah teratasi."]
+    # The model cannot mutate persisted status. Describe a validated closure
+    # as a recommendation, even if Gemini phrases it as an executed action.
+    if status == "DONE":
+        reason = ("Pelanggan mengonfirmasi bahwa kendala kerusakan telah teratasi."
+                  if category == "C03" else
+                  "Pelanggan mengonfirmasi bahwa paket telah diterima.")
+        explanation = reason + " AI merekomendasikan status Selesai. Status tiket hanya berubah setelah petugas memilih status dan mengirim respons."
     return {"category": category, "category_name": COMPLAINT_CATEGORIES[category],
             "intent": "followup", "explanation": explanation, "information_needed": info,
             "first_response": draft, "followup_response": draft,

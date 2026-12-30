@@ -31,6 +31,9 @@ def test_closure_gate(category, latest, expected):
         assert answer["recommended_status"] == expected
         if expected == store.WORK:
             assert answer["followup_response"] != result["followup_response"]
+        else:
+            assert "AI merekomendasikan status Selesai" in answer["explanation"]
+            assert "setelah petugas memilih status dan mengirim respons" in answer["explanation"]
         payload = gen.call_args.args[1]
         assert payload["history"][0]["sender"] == "Customer Service"
         assert payload["history"][-1]["message"] == latest

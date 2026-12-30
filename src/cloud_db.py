@@ -3,6 +3,11 @@ import os
 import sqlite3
 from contextlib import contextmanager
 
+class CloudStorageError(sqlite3.OperationalError):
+    def __init__(self, code):
+        self.code = code
+        super().__init__(code)
+
 class Cursor:
     def __init__(self, raw, generated=False):
         self.raw = raw
@@ -48,13 +53,27 @@ def connect_postgres():
         import psycopg
         from psycopg.rows import dict_row
     except ImportError:
-        raise sqlite3.OperationalError("Driver penyimpanan cloud belum tersedia.") from None
+        raise CloudStorageError("DB_DRIVER") from None
     try:
         with psycopg.connect(os.environ["JNE_DATABASE_URL"], row_factory=dict_row,
                              sslmode="require", connect_timeout=10) as raw:
             # Serialize the tiny schema-init/transaction workflow across sessions.
             raw.execute("SELECT pg_advisory_xact_lock(173839214)")
             yield Connection(raw)
-    except psycopg.Error:
-        # Existing UI already handles sqlite3.Error. Do not surface DSNs or secrets.
-        raise sqlite3.OperationalError("Penyimpanan cloud tidak dapat diakses.") from None
+    except psycopg.Error as exc:
+        # Only fixed diagnostic codes; never print the original DSN, SQL or error.
+        state = getattr(exc, "sqlstate", None)
+        if state and state.startswith("28"):
+            code = "DB_AUTH"
+        elif state == "3D000":
+            code = "DB_NAME"
+        elif state == "42501":
+            code = "DB_PERMISSION"
+        elif state and state.startswith("42"):
+            code = "DB_SCHEMA"
+        elif isinstance(exc, psycopg.OperationalError):
+            code = "DB_CONNECTION"
+        else:
+            code = "DB_OTHER"
+        print(f"[JNE CLOUD] PostgreSQL diagnostic: {code}", flush=True)
+        raise CloudStorageError(code) from None

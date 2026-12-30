@@ -7,6 +7,12 @@ from pathlib import Path
 
 _INDEX_LOCK = threading.Lock()
 
+class CloudConfigError(ValueError):
+    """Safe diagnostic code; never contains credential values."""
+    def __init__(self, code):
+        self.code = code
+        super().__init__(code)
+
 def configure(secrets):
     # Root-level Streamlit secrets are used explicitly; no .env is copied.
     key = str(secrets.get("GOOGLE_API_KEY", "")).strip()
@@ -14,14 +20,16 @@ def configure(secrets):
     mode = str(secrets.get("JNE_STORAGE_MODE", "postgres")).strip()
     database_url = str(secrets.get("JNE_DATABASE_URL", "")).strip()
     model = str(secrets.get("GEMINI_MODEL", "gemini-3.5-flash-lite")).strip()
-    if not key or len(password) < 16 or len(password) > 128 or not password.strip():
-        raise ValueError("Missing cloud credentials.")
+    if not key or key.startswith(("MASUKKAN_", "ISI_API_KEY", "PASTE_YOUR")):
+        raise CloudConfigError("CFG_API_KEY")
+    if not 16 <= len(password) <= 128 or not password.strip() or password.startswith(("BUAT_PASSWORD_", "GANTI_DENGAN_")):
+        raise CloudConfigError("CFG_ADMIN_PASSWORD")
     if mode not in ("postgres", "sqlite_demo"):
-        raise ValueError("Invalid storage mode.")
+        raise CloudConfigError("CFG_STORAGE_MODE")
     if mode == "postgres" and not database_url.startswith(("postgresql://", "postgres://")):
-        raise ValueError("Persistent database URL required.")
+        raise CloudConfigError("CFG_DATABASE_URL")
     if model not in ("gemini-3.5-flash-lite", "models/gemini-3.5-flash-lite"):
-        raise ValueError("Use the evaluated model.")
+        raise CloudConfigError("CFG_GEMINI_MODEL")
     os.environ.update(JNE_CLOUD_MODE="1", JNE_STORAGE_MODE=mode,
                       JNE_DATABASE_URL=database_url, GOOGLE_API_KEY=key,
                       GEMINI_MODEL=model, JNE_ADMIN_PASSWORD=password)

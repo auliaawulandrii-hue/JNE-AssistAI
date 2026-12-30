@@ -101,3 +101,27 @@ def test_cloud_index_build_and_reuse(cloud, monkeypatch, tmp_path):
         assert len(rows) == 51 and config.PROCESSED_DATA_PATH.read_bytes() == original
     finally:
         cloud_runtime.ensure_index.cache_clear()
+
+@pytest.mark.parametrize("field,value,code", [
+    ("GOOGLE_API_KEY", "", "CFG_API_KEY"),
+    ("GOOGLE_API_KEY", "MASUKKAN_API_KEY_GEMINI_LAMA", "CFG_API_KEY"),
+    ("JNE_ADMIN_PASSWORD", "short", "CFG_ADMIN_PASSWORD"),
+    ("JNE_ADMIN_PASSWORD", "BUAT_PASSWORD_ADMIN_BARU", "CFG_ADMIN_PASSWORD"),
+    ("JNE_STORAGE_MODE", "wrong", "CFG_STORAGE_MODE"),
+    ("GEMINI_MODEL", "wrong", "CFG_GEMINI_MODEL"),
+])
+def test_safe_config_diagnostic(cloud, field, value, code):
+    settings = fake_secrets()
+    settings[field] = value
+    with pytest.raises(cloud_runtime.CloudConfigError) as error:
+        cloud_runtime.configure(settings)
+    assert error.value.code == code
+    assert str(error.value) == code
+
+def test_database_url_diagnostic(cloud):
+    settings = fake_secrets()
+    settings["JNE_STORAGE_MODE"] = "postgres"
+    settings["JNE_DATABASE_URL"] = "psql 'postgresql://test-only:secret@host/db'"
+    with pytest.raises(cloud_runtime.CloudConfigError) as error:
+        cloud_runtime.configure(settings)
+    assert str(error.value) == "CFG_DATABASE_URL"

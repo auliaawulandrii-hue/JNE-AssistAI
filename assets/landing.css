@@ -51,11 +51,14 @@ body:has(.jne-landing-brand) [data-testid="stHeader"] svg {
 }
 .landing-logo {
   display:flex; align-items:center; justify-content:center;
-  width:91px; height:39px; flex:0 0 91px; overflow:hidden;
+  width:116px; height:49px; flex:0 0 116px; overflow:hidden;
 }
 .landing-logo img {
   display:block; width:100%; height:100%; object-fit:cover;
-  object-position:center; filter:brightness(0) invert(1);
+  /* Convert the light checkerboard to black (invisible with screen blend).
+     The logo itself becomes a crisp monochrome white mark. */
+  object-position:center; filter:grayscale(1) contrast(3) invert(1);
+  mix-blend-mode:screen;
 }
 .landing-brand-name {
   border-left:1px solid #ffffff50; padding-left:.85rem;

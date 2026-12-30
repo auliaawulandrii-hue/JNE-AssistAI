@@ -282,3 +282,41 @@ def test_clarification_context():
         assert "Paket saya belum ada." in ask.call_args.args[0]
         assert "Di tracking status delivered." in ask.call_args.args[0]
         assert at.session_state["messages"][-1]["answer"]["category"] == "C02"
+
+
+def test_admin_ticket_automatic_retry_and_preserve_result():
+    from src import ticket_store
+    ticket_store.create_ticket("retry-test", "SIM-000002", "C01",
+                               "Sore. Paket melewati estimasi dan belum diterima.",
+                               "Barang belum sampai.", "Mohon maaf.", ["RESP-001"])
+    at = app()
+    at.radio(key="page").set_value("Tiket Komplain").run()
+    answer = dict(category="C01", first_response="Mohon maaf atas keterlambatan paket.",
+                  explanation="Paket belum diterima setelah estimasi.",
+                  information_needed=["Estimasi pengiriman"], source_ids=["RESP-001"])
+    with patch("src.ticket_analysis.sleep"), patch(
+        "src.rag_pipeline.ask",
+        side_effect=[RuntimeError("Sumber jawaban tidak dapat diverifikasi dari retrieval."), answer],
+    ) as ask:
+        at.button(key="ticket_open_ai").click().run()
+        assert_ok(at)
+        assert ask.call_count == 2
+        assert at.session_state["ticket_analysis"]["category"] == "C01"
+        assert at.session_state["ticket_analysis_attempts"] == 2
+        assert "Mohon maaf" in at.text_area(key="ticket_reply_text_1").value
+        assert not at.warning
+        at.run()
+        assert ask.call_count == 2
+    with patch("src.ticket_analysis.sleep"), patch(
+        "src.rag_pipeline.ask", side_effect=TimeoutError("test")
+    ) as ask:
+        at.button(key="ticket_analyze").click().run()
+        assert_ok(at)
+        assert ask.call_count == 2
+        assert at.session_state["ticket_analysis"]["category"] == "C01"
+        assert at.session_state["ticket_analysis_issue"] == "RAG_TEMPORARY"
+        assert "Mohon maaf" in at.text_area(key="ticket_reply_text_1").value
+        assert at.warning
+        at.run()
+        assert ask.call_count == 2
+        assert at.warning

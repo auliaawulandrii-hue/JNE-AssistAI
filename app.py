@@ -355,13 +355,13 @@ def about_page():
 
 
 def auth_header(login=False):
-    # Share the full-screen brand and photo only between the two pre-login screens.
+    # Share the full-screen brand and courier illustration only between the two pre-login screens.
     logo = (
         f'<span class="landing-logo"><img src="data:image/webp;base64,{LOGO_DATA}" alt="JNE Express"></span>'
         if LOGO_DATA else ""
     )
     landing_css = (BASE_DIR / "assets" / "landing.css").read_text(encoding="utf-8")
-    hero_path = BASE_DIR / "assets" / "delivery_hero.webp"
+    hero_path = BASE_DIR / "assets" / "courier_mascot.webp"
     hero_style = ""
     if hero_path.is_file():
         hero_data = base64.b64encode(hero_path.read_bytes()).decode("ascii")

@@ -221,6 +221,8 @@ def ticket_details(ticket):
 
 
 def suggested_followup(answer):
+    if answer.get("followup_response"):
+        return answer["followup_response"]
     body = answer.get("first_response") or ""
     sentences = re.split(r"(?<=[.!?])\s+|\n+", body)
     safe = [s for s in sentences if not re.search(r"\b(resi|alamat|telepon|email|nama lengkap)\b", s, re.IGNORECASE)]
@@ -228,7 +230,7 @@ def suggested_followup(answer):
     return intro + "\n\nDetail kendala dan nomor referensi sudah tercatat. Petugas akan meninjau informasi pada tiket Anda."
 
 
-def admin_ai_ticket(heading, call_backend):
+def admin_ai_ticket(heading, call_backend, call_followup):
     if st.session_state.role != "admin":
         return
     heading("AI Assistant", "Analisis tiket dan susun respons lanjutan")
@@ -248,6 +250,7 @@ def admin_ai_ticket(heading, call_backend):
         st.info("Tiket selesai. Riwayat tersedia untuk ditinjau.")
         return
     editor_key = f"ticket_reply_text_{ticket_id}"
+    revision = (ticket["status"], tuple((e["sender"], e["created_at"], e["message"]) for e in ticket["events"]))
     auto = st.session_state.pop("ticket_auto_analyze", False)
     rerun_analysis = st.button("Analisis ulang dengan RAG", key="ticket_analyze")
     if auto or rerun_analysis:
@@ -264,10 +267,12 @@ def admin_ai_ticket(heading, call_backend):
         with st.spinner("Menganalisis tiket menggunakan knowledge base..."):
             try:
                 answer, attempts = analyze_ticket(
-                    call_backend, context,
+                    call_followup if ticket["events"] else call_backend,
+                    ticket if ticket["events"] else context,
                     on_retry=lambda: progress.info("Analisis pertama belum berhasil. Mencoba kembali secara otomatis..."),
                 )
                 if answer.get("category") in COMPLAINT_CATEGORIES:
+                    answer = dict(answer, ticket_revision=revision)
                     st.session_state.ticket_analysis = answer
                     st.session_state.ticket_analysis_attempts = attempts
                     current = st.session_state.get(editor_key, "")
@@ -303,6 +308,11 @@ def admin_ai_ticket(heading, call_backend):
             st.caption("Kategori hasil AI: " + COMPLAINT_CATEGORIES.get(category, category))
             if category != ticket["category"]:
                 st.warning("Kategori hasil analisis berbeda dari kategori awal. Tinjau sebelum mengirim.")
+            if answer.get("ticket_revision") != revision:
+                st.warning("Riwayat tiket berubah. Analisis ulang sebelum menggunakan rekomendasi sebelumnya.")
+            else:
+                st.caption("Rekomendasi status AI: " + answer.get("recommended_status", store.WORK))
+                st.text(answer.get("status_reason", "Tiket baru memerlukan tindak lanjut petugas. Belum ada konfirmasi penyelesaian."))
             if answer.get("explanation"):
                 st.text(answer["explanation"])
             with st.expander("Informasi yang diperlukan, sumber & draf asli AI"):
@@ -312,7 +322,7 @@ def admin_ai_ticket(heading, call_backend):
                 if answer.get("first_response"):
                     st.markdown("**Draf rekomendasi AI**")
                     st.text(answer["first_response"])
-    default = ticket["draft"] or ((answer or {}).get("first_response") or "")
+    default = ticket["draft"] or (suggested_followup(answer) if answer else "")
     sources = (answer or {}).get("source_ids", []) or [x for x in ticket["draft_sources"].split("|") if x]
     if st.session_state.pop("ticket_reply_reset", None) == ticket_id:
         st.session_state[editor_key] = ""

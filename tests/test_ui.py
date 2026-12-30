@@ -320,3 +320,34 @@ def test_admin_ticket_automatic_retry_and_preserve_result():
         at.run()
         assert ask.call_count == 2
         assert at.warning
+
+
+def test_admin_followup_recommendation_requires_manual_send():
+    from src import ticket_store as ts
+    number, code = ts.create_ticket("history-test", "SIM-000003", "C01",
+                                    "Paket terlambat.", "Lewat estimasi.", "Mohon maaf.", ["RESP-001"])
+    ts.publish_reply(1, "Mohon konfirmasi penerimaan.", ts.WORK)
+    ts.customer_followup(number, code, "Paket sudah diterima.")
+    at = app()
+    at.radio(key="page").set_value("Tiket Komplain").run()
+    answer = dict(category="C01", first_response="Terima kasih atas konfirmasinya.",
+                  followup_response="Terima kasih atas konfirmasinya.",
+                  explanation="Pelanggan mengonfirmasi penerimaan.", information_needed=[],
+                  source_ids=["RESP-001"], recommended_status=ts.DONE,
+                  status_reason="Paket telah diterima.")
+    with patch("src.ticket_followup.analyze_followup", return_value=answer) as analyze:
+        at.button(key="ticket_open_ai").click().run()
+        assert_ok(at)
+        assert analyze.call_count == 1
+        assert analyze.call_args.args[0]["events"][-1]["message"] == "Paket sudah diterima."
+        assert at.text_area(key="ticket_reply_text_1").value == answer["followup_response"]
+        assert any("Rekomendasi status AI: Selesai" in c.value for c in at.caption)
+        assert ts.get_customer_ticket(number, code)["status"] == ts.WAIT
+        assert len(ts.get_customer_ticket(number, code)["events"]) == 2
+        status = next(x for x in at.selectbox if x.label == "Status setelah respons dikirim")
+        assert status.value == ts.WORK
+        status.set_value(ts.DONE)
+        click_label(at, "Kirim respons")
+        assert_ok(at)
+        assert ts.get_customer_ticket(number, code)["status"] == ts.DONE
+        assert len(ts.get_customer_ticket(number, code)["events"]) == 3

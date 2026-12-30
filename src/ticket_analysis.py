@@ -17,6 +17,7 @@ _VALIDATION_ERRORS = frozenset({
     "Penjelasan kosong atau tidak valid.",
     "Informasi awal tidak valid.",
     "Format first response tidak valid.",
+    "Format rekomendasi status tidak valid.",
     "Draf first response tidak memiliki rujukan template yang valid.",
     "Jawaban menyebut referensi resmi. Buat ulang tanpa klaim tersebut.",
 })

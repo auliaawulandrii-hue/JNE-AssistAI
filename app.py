@@ -129,6 +129,14 @@ def call_backend(query):
     return ask(query)
 
 
+def call_ticket_followup(ticket):
+    from src.cloud_runtime import is_cloud, ensure_index
+    if is_cloud():
+        ensure_index()
+    from src.ticket_followup import analyze_followup
+    return analyze_followup(ticket)
+
+
 def submit(query, *, is_example=False, save_text=False):
     query = query.strip()
     st.session_state.notice = ""
@@ -215,7 +223,7 @@ def render_answer(answer, index):
 
 def assistant_page():
     if st.session_state.get("active_ticket") is not None:
-        ticket_ui.admin_ai_ticket(heading, call_backend)
+        ticket_ui.admin_ai_ticket(heading, call_backend, call_ticket_followup)
         return
     heading("AI Assistant", "Analisis komplain dan siapkan draf respons CS")
     if not st.session_state.messages:

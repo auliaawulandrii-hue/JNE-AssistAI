@@ -1,5 +1,6 @@
 """Konfigurasi terpusat proyek. Tidak menyimpan atau menampilkan API key."""
 import os
+import tempfile
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -8,7 +9,8 @@ DATA_DIR = BASE_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 EVALUATION_DIR = DATA_DIR / "evaluation"
-VECTOR_STORE_DIR = BASE_DIR / "vector_store"
+VECTOR_STORE_DIR = (Path(tempfile.gettempdir()) / "jne-assist-cloud" / "vector_store"
+                    if os.getenv("JNE_CLOUD_MODE") == "1" else BASE_DIR / "vector_store")
 
 KNOWLEDGE_BASE_PATH = RAW_DIR / "knowledge_base.csv"
 PROCESSED_DATA_PATH = PROCESSED_DIR / "knowledge_base_clean.csv"

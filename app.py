@@ -1,4 +1,5 @@
 """Stage 7: Streamlit UI for the existing JNE Assist AI RAG pipeline."""
+import os
 import base64
 import re
 import secrets
@@ -121,6 +122,9 @@ def sidebar():
 
 
 def call_backend(query):
+    from src.cloud_runtime import is_cloud, ensure_index
+    if is_cloud():
+        ensure_index()
     from src.rag_pipeline import ask
     return ask(query)
 
@@ -376,6 +380,8 @@ def landing_page():
             st.button("Login Admin", key="enter_admin", on_click=switch_role,
                       args=("admin_login",), use_container_width=True)
     st.caption(SERVICE_NOTICE)
+    if os.getenv("JNE_CLOUD_MODE") == "1" and os.getenv("JNE_STORAGE_MODE") == "sqlite_demo":
+        st.caption("Penyimpanan sementara: tiket dapat hilang ketika server dimulai ulang.")
 
 
 def login_page():
@@ -388,7 +394,7 @@ def login_page():
             st.error("Penyimpanan lokal tidak dapat diakses.")
             return
         if not exists:
-            if st.get_option("server.address") not in ("127.0.0.1", "localhost", "::1"):
+            if os.getenv("JNE_CLOUD_MODE") == "1" or st.get_option("server.address") not in ("127.0.0.1", "localhost", "::1"):
                 st.error("Inisialisasi admin hanya dapat dilakukan pada server lokal.")
                 return
             st.subheader("Buat password admin")

@@ -173,3 +173,8 @@ serta keberhasilan pemilihan template saat kategori acuan diberikan.
 Tahap kedua ini adalah evaluasi komponen dengan kategori diketahui (oracle),
 bukan klasifikasi end-to-end. Skenario OOD/ambigu tidak dinilai dengan
 retrieval saja karena tidak ada threshold penolakan terkalibrasi.
+
+
+## Deployment Streamlit Community Cloud
+
+Untuk konfigurasi secrets, akun admin, database dan pembentukan indeks otomatis, lihat [panduan deployment](docs/cloud_deploy.md). Gunakan branch `cloud-deploy` dan entrypoint `cloud_app.py`.

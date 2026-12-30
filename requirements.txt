@@ -1,3 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu; sys_platform == 'linux'
 streamlit
 pandas
 numpy
@@ -14,3 +16,4 @@ scikit-learn
 rouge-score
 plotly
 pytest
+psycopg[binary]>=3.2,<4

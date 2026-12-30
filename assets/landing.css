@@ -246,36 +246,3 @@ body:has(.jne-login-mark) [data-testid="stTextInput"] button svg {
   color:#142438!important;
   fill:currentColor;
 }
-/* Full-viewport courier illustration from the supplied artwork.
-   Multiply blends the original white image backdrop into the blue gradient. */
-[data-testid="stAppViewContainer"]:has(.jne-landing-brand)::before {
-  background-color:#b5c8df;
-  background-image:var(--landing-hero-image), radial-gradient(ellipse at 79% 45%,#e1e9f4 0%,#9fb6d1 56%,#405d80 100%);
-  background-blend-mode:multiply,normal;
-  background-size:auto 112dvh,cover;
-  background-position:right -12vw center,center;
-  filter:none;
-  transform:none;
-}
-[data-testid="stAppViewContainer"]:has(.jne-landing-brand)::after {
-  background:linear-gradient(90deg,#102136 0%,#102136 37%,#102136ed 47%,#10213680 58%,#10213608 73%,#10213600 100%),
-             linear-gradient(0deg,#10213669 0%,transparent 20%);
-}
-@media(max-width:950px) {
-  [data-testid="stAppViewContainer"]:has(.jne-landing-brand)::before {
-    background-size:auto 94dvh,cover;
-    background-position:right -22vw center,center;
-  }
-  [data-testid="stAppViewContainer"]:has(.jne-landing-brand)::after {
-    background:linear-gradient(90deg,#102136 0%,#102136f5 43%,#102136b0 64%,#10213640 100%);
-  }
-}
-@media(max-width:680px) {
-  [data-testid="stAppViewContainer"]:has(.jne-landing-brand)::before {
-    background-size:auto 64dvh,cover;
-    background-position:right -19vw bottom -6vh,center;
-  }
-  [data-testid="stAppViewContainer"]:has(.jne-landing-brand)::after {
-    background:linear-gradient(90deg,#102136f7 0%,#102136e0 55%,#102136ba 100%);
-  }
-}

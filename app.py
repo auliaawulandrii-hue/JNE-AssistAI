@@ -361,7 +361,7 @@ def auth_header(login=False):
         if LOGO_DATA else ""
     )
     landing_css = (BASE_DIR / "assets" / "landing.css").read_text(encoding="utf-8")
-    hero_path = BASE_DIR / "assets" / "courier_mascot.webp"
+    hero_path = BASE_DIR / "assets" / "delivery_mascot_scene.webp"
     hero_style = ""
     if hero_path.is_file():
         hero_data = base64.b64encode(hero_path.read_bytes()).decode("ascii")

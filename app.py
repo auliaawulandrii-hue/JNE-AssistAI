@@ -371,8 +371,8 @@ def landing_page():
         with intro:
             st.markdown(
                 '<section class="landing-intro">'
-                '<div class="landing-intro-copy"><h1>Butuh bantuan <span>pengiriman?</span></h1>'
-                '<p>Ceritakan kendala paket Anda kepada AI. Ajukan tiket jika perlu tindak lanjut dan pantau balasan petugas CS.</p></div>'
+                '<div class="landing-intro-copy"><div class="landing-headline" role="heading" aria-level="1">Butuh bantuan <span class="landing-title-accent">pengiriman?</span></div>'
+                '<div class="landing-description">Ceritakan kendala paket Anda kepada AI. Ajukan tiket jika perlu tindak lanjut dan pantau balasan petugas CS.</div></div>'
                 '<div class="landing-journey" aria-label="Alur bantuan pelanggan">'
                 '<div><span class="journey-dot"></span><strong>Chat dengan AI</strong><small>Respons awal</small></div>'
                 '<div><span class="journey-dot"></span><strong>Ajukan tiket</strong><small>Jika diperlukan</small></div>'
@@ -383,16 +383,16 @@ def landing_page():
         with access:
             with st.container(border=True, key="landing_customer"):
                 st.markdown(
-                    '<div class="landing-role-header"><h2>Pelanggan</h2><span>Tanpa akun</span></div>'
-                    '<p class="landing-role-description">Mulai percakapan, ajukan keluhan, atau pantau tiket pengiriman Anda.</p>',
+                    '<div class="landing-role-header"><div class="landing-role-title" role="heading" aria-level="2">Pelanggan</div><span class="landing-access-label">Tanpa akun</span></div>'
+                    '<div class="landing-role-description">Mulai percakapan, ajukan keluhan, atau pantau tiket pengiriman Anda.</div>',
                     unsafe_allow_html=True,
                 )
                 st.button("Masuk sebagai Pelanggan", key="enter_customer", type="primary",
                           on_click=switch_role, args=("customer",), use_container_width=True)
             with st.container(border=True, key="landing_admin"):
                 st.markdown(
-                    '<div class="landing-role-header"><h2>Admin / CS</h2><span>Khusus petugas</span></div>'
-                    '<p class="landing-role-description">Kelola tiket, susun balasan, dan tinjau rekomendasi AI.</p>',
+                    '<div class="landing-role-header"><div class="landing-role-title" role="heading" aria-level="2">Admin / CS</div><span class="landing-access-label">Khusus petugas</span></div>'
+                    '<div class="landing-role-description">Kelola tiket, susun balasan, dan tinjau rekomendasi AI.</div>',
                     unsafe_allow_html=True,
                 )
                 st.button("Login Admin", key="enter_admin", on_click=switch_role,

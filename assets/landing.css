@@ -168,3 +168,64 @@ body:has(.jne-landing-brand) [data-testid="stHeader"] svg {
 @media(prefers-reduced-motion:reduce) {
   .st-key-landing_customer button,.st-key-landing_admin button { transition:none; }
 }
+
+/* Admin sign-in uses the same image, brand, and typography as the home page.
+   The form remains native Streamlit; credentials and authentication are unchanged. */
+body:has(.jne-login-mark) .st-key-login_back button {
+  background:transparent!important; border:0!important;
+  color:#e4edf7!important; padding:.15rem 0!important;
+  font-weight:550; min-height:2rem;
+}
+body:has(.jne-login-mark) .st-key-login_back button:hover {
+  color:#fff!important; background:transparent!important; text-decoration:underline;
+}
+body:has(.jne-login-mark) .st-key-portal_login {
+  width:min(100%,440px)!important;
+  max-width:440px!important; margin:clamp(.6rem,3vh,2rem) 0 0!important;
+  padding:0!important; gap:1.2rem!important;
+  border:0!important; background:transparent!important; box-shadow:none!important;
+}
+.login-intro { margin:0 0 .2rem; }
+.login-headline {
+  font-size:clamp(2.15rem,4.2vw,3.6rem);
+  font-weight:800; line-height:1.08; letter-spacing:-.05em; color:#fff;
+}
+.login-headline span { display:block; color:#ff9a9e; }
+.login-description { color:#d8e3ef; font-size:1rem; margin:.7rem 0 .25rem; }
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stWidgetLabel"],
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stWidgetLabel"] p,
+body:has(.jne-login-mark) .st-key-portal_login h3 { color:#edf3fb!important; }
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stCaptionContainer"] {
+  color:#d7e2ef!important; max-width:none!important;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stForm"] {
+  background:transparent!important; border:0!important; padding:0!important;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="input"] {
+  background:#21364d!important; border:1px solid #a0b0c070!important;
+  border-radius:10px!important; min-height:3rem;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="base-input"],
+body:has(.jne-login-mark) .st-key-portal_login input,
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="input"] button {
+  background:transparent!important; color:#fff!important;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="input"] button svg {
+  color:#e0e9f3!important;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="input"]:focus-within {
+  border-color:#ff9a9e!important;
+  box-shadow:0 0 0 2px #d7192033;
+}
+body:has(.jne-login-mark) .st-key-portal_login input::placeholder { color:#b8c7da!important; }
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stFormSubmitButton"] button {
+  background:#d71920!important; color:#fff!important; border-color:#d71920!important;
+  border-radius:10px!important; min-height:3rem; font-weight:650;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stFormSubmitButton"] button:hover {
+  background:#b81018!important; border-color:#b81018!important;
+}
+@media(max-width:680px) {
+  body:has(.jne-login-mark) .st-key-portal_login { margin:.5rem 0 0!important; max-width:none!important; }
+  .login-headline { font-size:2.45rem; }
+}

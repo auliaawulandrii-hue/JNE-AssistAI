@@ -354,8 +354,8 @@ def about_page():
         st.markdown("- Mendukung respons awal pelanggan dan tindak lanjut petugas CS.\n- Tiket tersimpan lokal. Sistem ini belum terhubung dengan pelacakan resi atau sistem operasional resmi JNE.\n- Knowledge base menggunakan data contoh; hindari memasukkan informasi pribadi.\n- Riwayat chat tersedia selama sesi. Isi chat disimpan hanya dengan izin pelanggan; metadata dan feedback dicatat lokal.")
 
 
-def landing_page():
-    # Styles live on the home page only; all login and workspace screens keep their layout.
+def auth_header(login=False):
+    # Share the full-screen brand and photo only between the two pre-login screens.
     logo = (
         f'<span class="landing-logo"><img src="data:image/webp;base64,{LOGO_DATA}" alt="JNE Express"></span>'
         if LOGO_DATA else ""
@@ -366,11 +366,16 @@ def landing_page():
     if hero_path.is_file():
         hero_data = base64.b64encode(hero_path.read_bytes()).decode("ascii")
         hero_style = f'[data-testid="stAppViewContainer"]:has(.jne-landing-brand){{--landing-hero-image:url(data:image/webp;base64,{hero_data});}}'
+    brand_class = "jne-landing-brand jne-login-mark" if login else "jne-landing-brand"
     st.markdown(
-        f'<style>{landing_css}{hero_style}</style><div class="jne-landing-brand">{logo}'
+        f'<style>{landing_css}{hero_style}</style><div class="{brand_class}">{logo}'
         '<span class="landing-brand-name">JNE <strong>Assist AI</strong></span></div>',
         unsafe_allow_html=True,
     )
+
+
+def landing_page():
+    auth_header()
     with st.container(key="landing_layout"):
         st.markdown(
             '<section class="landing-intro">'
@@ -404,9 +409,14 @@ def landing_page():
 
 
 def login_page():
-    heading("Login Admin", "Ruang kerja Customer Service")
+    auth_header(login=True)
     st.button("← Kembali ke pilihan akses", key="login_back", on_click=switch_role, args=("home",))
-    with st.container(border=True, key="portal_login"):
+    with st.container(key="portal_login"):
+        st.markdown(
+            '<div class="login-intro"><div class="login-headline" role="heading" aria-level="1">Masuk ke <span>workspace.</span></div>'
+            '<div class="login-description">Akses khusus petugas Customer Service.</div></div>',
+            unsafe_allow_html=True,
+        )
         try:
             exists = portal_store.admin_exists()
         except sqlite3.Error:
@@ -432,7 +442,6 @@ def login_page():
                     st.warning("Admin sudah disiapkan. Silakan login.")
                     st.rerun()
             return
-        st.subheader("Masuk ke workspace")
         with st.form("login_admin"):
             username = st.text_input("Username", value="admin", key="login_username", max_chars=50)
             password = st.text_input("Password", type="password", key="login_password", max_chars=128)

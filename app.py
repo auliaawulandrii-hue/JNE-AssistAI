@@ -365,39 +365,35 @@ def landing_page():
     hero_style = ""
     if hero_path.is_file():
         hero_data = base64.b64encode(hero_path.read_bytes()).decode("ascii")
-        hero_style = f".landing-intro{{--landing-hero-image:url(data:image/webp;base64,{hero_data});}}"
+        hero_style = f'[data-testid="stAppViewContainer"]:has(.jne-landing-brand){{--landing-hero-image:url(data:image/webp;base64,{hero_data});}}'
     st.markdown(
         f'<style>{landing_css}{hero_style}</style><div class="jne-landing-brand">{logo}'
         '<span class="landing-brand-name">JNE <strong>Assist AI</strong></span></div>',
         unsafe_allow_html=True,
     )
     with st.container(key="landing_layout"):
-        intro, access = st.columns([1.2, 1], gap="medium", vertical_alignment="top")
-        with intro:
-            st.markdown(
-                '<section class="landing-intro">'
-                '<div class="landing-intro-copy"><div class="landing-headline" role="heading" aria-level="1">Butuh bantuan <span class="landing-title-accent">pengiriman?</span></div>'
-                '<div class="landing-description">Ceritakan kendala paket Anda kepada AI. Ajukan tiket jika perlu tindak lanjut dan pantau balasan petugas CS.</div></div>'
-                '<div class="landing-journey" aria-label="Alur bantuan pelanggan">'
-                '<div><span class="journey-dot"></span><strong>Chat dengan AI</strong><small>Respons awal</small></div>'
-                '<div><span class="journey-dot"></span><strong>Ajukan tiket</strong><small>Jika diperlukan</small></div>'
-                '<div><span class="journey-dot"></span><strong>Pantau status</strong><small>Balasan petugas</small></div>'
-                '</div></section>',
-                unsafe_allow_html=True,
-            )
-        with access:
-            with st.container(border=True, key="landing_customer"):
+        st.markdown(
+            '<section class="landing-intro">'
+            '<div class="landing-headline" role="heading" aria-level="1">Butuh bantuan <span class="landing-title-accent">pengiriman?</span></div>'
+            '<div class="landing-description">Ceritakan kendala paket Anda. Dapatkan respons awal dari AI, ajukan tiket, dan pantau tindak lanjut petugas CS.</div>'
+            '</section>',
+            unsafe_allow_html=True,
+        )
+        customer, admin = st.columns([1, 1], gap="medium", vertical_alignment="top")
+        with customer:
+            with st.container(key="landing_customer"):
                 st.markdown(
                     '<div class="landing-role-header"><div class="landing-role-title" role="heading" aria-level="2">Pelanggan</div><span class="landing-access-label">Tanpa akun</span></div>'
-                    '<div class="landing-role-description">Mulai percakapan, ajukan keluhan, atau pantau tiket pengiriman Anda.</div>',
+                    '<div class="landing-role-description">Ajukan keluhan dan pantau tiket pengiriman Anda.</div>',
                     unsafe_allow_html=True,
                 )
                 st.button("Masuk sebagai Pelanggan", key="enter_customer", type="primary",
                           on_click=switch_role, args=("customer",), use_container_width=True)
-            with st.container(border=True, key="landing_admin"):
+        with admin:
+            with st.container(key="landing_admin"):
                 st.markdown(
                     '<div class="landing-role-header"><div class="landing-role-title" role="heading" aria-level="2">Admin / CS</div><span class="landing-access-label">Khusus petugas</span></div>'
-                    '<div class="landing-role-description">Kelola tiket, susun balasan, dan tinjau rekomendasi AI.</div>',
+                    '<div class="landing-role-description">Kelola tiket dan rekomendasi balasan AI.</div>',
                     unsafe_allow_html=True,
                 )
                 st.button("Login Admin", key="enter_admin", on_click=switch_role,

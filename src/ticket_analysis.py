@@ -1,4 +1,4 @@
-"""Bounded retry for the admin ticket analysis, without bypassing RAG validation."""
+"""Bounded retry for chatbot and admin ticket analysis, without bypassing RAG validation."""
 import logging
 from time import sleep
 
@@ -55,7 +55,7 @@ def analyze_ticket(call_backend, context, on_retry=None):
         except Exception as exc:
             code, retryable = failure_code(exc)
             # Never log ticket contents, credentials, or raw exception messages.
-            logger.warning("Ticket RAG failed: code=%s attempt=%d", code, attempt)
+            logger.warning("RAG failed: code=%s attempt=%d", code, attempt)
             if not retryable or attempt == 2:
                 raise TicketAnalysisError(code) from None
             if on_retry:

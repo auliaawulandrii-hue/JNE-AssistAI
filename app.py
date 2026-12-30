@@ -166,7 +166,8 @@ def submit(query, *, is_example=False, save_text=False):
             backend_query = (prior.get("case_query", prior["query"]) + "\nDetail tambahan: " + query)[-2800:]
     with st.spinner("Mencari kategori dan template respons yang relevan…"):
         try:
-            result = call_backend(backend_query)
+            from src.ticket_analysis import analyze_ticket
+            result, _ = analyze_ticket(call_backend, backend_query)
         except Exception:
             st.session_state.notice = "Respons belum dapat dihasilkan. Periksa koneksi internet, kuota Gemini, atau indeks knowledge base, lalu coba kembali."
             return

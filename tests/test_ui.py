@@ -351,3 +351,30 @@ def test_admin_followup_recommendation_requires_manual_send():
         assert_ok(at)
         assert ts.get_customer_ticket(number, code)["status"] == ts.DONE
         assert len(ts.get_customer_ticket(number, code)["events"]) == 3
+
+
+def test_customer_chat_retries_temporary_failure_without_duplicate_history():
+    at = landing()
+    at.button(key="enter_customer").click().run()
+    answer = dict(category="C01", first_response="Mohon maaf atas keterlambatan.",
+                  explanation="Paket terlambat.", information_needed=[],
+                  sources=[], source_ids=["RESP-001"], response_time=1.0)
+    class ServiceUnavailable(Exception):
+        code = 503
+    with patch("src.ticket_analysis.sleep"), patch(
+        "src.rag_pipeline.ask", side_effect=[ServiceUnavailable(), answer]
+    ) as ask:
+        at.button(key="customer_quick_0").click().run()
+        assert_ok(at)
+        assert ask.call_count == 2
+        assert len(at.session_state["messages"]) == 1
+        assert len(portal_store.list_complaints()) == 1
+    class LimitExceeded(Exception):
+        code = 429
+    with patch("src.rag_pipeline.ask", side_effect=LimitExceeded()) as ask:
+        at.chat_input[0].set_value("Paket saya masih belum sampai.").run()
+        assert_ok(at)
+        assert ask.call_count == 1
+        assert len(at.session_state["messages"]) == 1
+        assert len(portal_store.list_complaints()) == 1
+        assert at.warning

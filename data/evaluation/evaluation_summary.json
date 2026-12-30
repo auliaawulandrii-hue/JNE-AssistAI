@@ -1,0 +1,132 @@
+{
+  "dataset_sha256": "f82aed6c31ddb16d87cb7d1d55be9de61f0c317f5fe700b2e82b1291283636db",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "metrics": {
+    "rag": {
+      "mode": "rag",
+      "total_cases": 25,
+      "attempted": 25,
+      "successful": 25,
+      "errors": 0,
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "response_time_mean_s": 6.68,
+      "response_time_min_s": 0.973,
+      "response_time_max_s": 38.45,
+      "per_category": [
+        {
+          "category": "C01",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "C02",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "C03",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "OOD",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "CLARIFY",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        }
+      ],
+      "complete": true,
+      "retrieval_hit_rate": 1.0,
+      "citation_valid_rate": 1.0,
+      "expected_template_citation_rate": 1.0,
+      "behavior_pass_rate": 1.0,
+      "token_f1_mean": 0.3984,
+      "in_domain_cases": 15,
+      "clarification_accuracy": 1.0,
+      "ood_accuracy": 1.0
+    },
+    "baseline": {
+      "mode": "baseline",
+      "total_cases": 25,
+      "attempted": 25,
+      "successful": 25,
+      "errors": 0,
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "response_time_mean_s": 1.561,
+      "response_time_min_s": 0.634,
+      "response_time_max_s": 5.779,
+      "per_category": [
+        {
+          "category": "C01",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "C02",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "C03",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "OOD",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        {
+          "category": "CLARIFY",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        }
+      ],
+      "complete": true
+    }
+  },
+  "notes": [
+    "Accuracy end-to-end menghitung ERROR sebagai salah; coverage adalah proporsi skenario yang telah dicoba. Hasil parsial bukan nilai akhir.",
+    "Macro dihitung pada lima label; hasil parsial belum dapat dibandingkan secara final.",
+    "Baseline hanya klasifikasi: prompt dan model identik, evidence kosong; tidak mengukur kualitas draf.",
+    "Waktu RAG mencakup retrieval dan generasi; baseline hanya klasifikasi. Rata-rata hanya keluaran sukses; cold start dapat memengaruhi.",
+    "Hit retrieval = minimal 1 ID yang diharapkan ditemukan; bukan recall seluruh dokumen.",
+    "Validitas sitasi = sitasi terdapat dalam retrieval, bukan validasi fakta oleh manusia.",
+    "Behavior pass adalah pemeriksaan struktur/label/sumber, bukan penilaian semantik atau validasi CS.",
+    "Token F1 adalah kemiripan leksikal dengan satu respons acuan; parafrasa sah dapat memperoleh skor rendah.",
+    "Dataset sintetis kecil dan seimbang; evaluasi eksploratif, tidak membuktikan kesiapan operasional."
+  ]
+}

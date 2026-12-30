@@ -1,0 +1,10 @@
+{
+  "cases": 15,
+  "errors": 0,
+  "top1_category_accuracy": 1.0,
+  "category_hit_at_5": 1.0,
+  "category_precision_at_5": 0.96,
+  "oracle_category_template_hit": 1.0,
+  "oracle_category_context_precision": 1.0,
+  "notes": "15 in-domain cases only. Oracle stage-2 category is supplied from expected label; not end-to-end classification. All templates from expected category are accepted. No Gemini calls."
+}

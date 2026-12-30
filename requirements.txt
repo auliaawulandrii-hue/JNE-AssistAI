@@ -1,0 +1,16 @@
+streamlit
+pandas
+numpy
+chromadb
+sentence-transformers
+langchain
+langchain-core
+langchain-chroma
+langchain-huggingface
+langchain-google-genai
+python-dotenv
+google-genai
+scikit-learn
+rouge-score
+plotly
+pytest

@@ -1,0 +1,6 @@
+﻿category,precision,recall,f1,support
+C01,1.0,1.0,1.0,5
+C02,1.0,1.0,1.0,5
+C03,1.0,1.0,1.0,5
+OOD,1.0,1.0,1.0,5
+CLARIFY,1.0,1.0,1.0,5

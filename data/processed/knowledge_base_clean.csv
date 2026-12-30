@@ -1,0 +1,52 @@
+﻿id,category_id,category_name,document_type,content,source,validation_status
+DEF-001,C01,Keterlambatan Pengiriman,definition,Paket belum diterima pelanggan meskipun telah melewati estimasi waktu pengiriman.,Synthetic UAS,Draft
+DEF-002,C02,Delivered Belum Diterima,definition,"Status pengiriman menunjukkan paket telah diterima, tetapi pelanggan menyatakan belum menerima paket.",Synthetic UAS,Draft
+DEF-003,C03,Kerusakan Barang,definition,"Paket telah diterima pelanggan, tetapi barang atau kemasan mengalami kerusakan.",Synthetic UAS,Draft
+CASE-001,C01,Keterlambatan Pengiriman,case_example,Paket saya sudah melewati estimasi tapi belum sampai.,Synthetic UAS,Draft
+CASE-002,C01,Keterlambatan Pengiriman,case_example,"Sudah seminggu paket saya belum datang, padahal estimasinya tiga hari.",Synthetic UAS,Draft
+CASE-003,C01,Keterlambatan Pengiriman,case_example,Kenapa pengiriman saya lama sekali dan sudah lewat jadwal?,Synthetic UAS,Draft
+CASE-004,C01,Keterlambatan Pengiriman,case_example,Paket saya belum bergerak sejak beberapa hari dan sudah melewati estimasi.,Synthetic UAS,Draft
+CASE-005,C01,Keterlambatan Pengiriman,case_example,"Estimasi pengiriman kemarin, tapi sampai sekarang belum diterima.",Synthetic UAS,Draft
+CASE-006,C01,Keterlambatan Pengiriman,case_example,"Barang saya seharusnya tiba hari Senin, sekarang belum sampai.",Synthetic UAS,Draft
+CASE-007,C01,Keterlambatan Pengiriman,case_example,Paketnya kok belum datang padahal sudah lewat estimasi?,Synthetic UAS,Draft
+CASE-008,C01,Keterlambatan Pengiriman,case_example,Pengiriman sudah melebihi waktu yang dijanjikan.,Synthetic UAS,Draft
+CASE-009,C01,Keterlambatan Pengiriman,case_example,"Sudah lewat batas estimasi, bagaimana status paket saya?",Synthetic UAS,Draft
+CASE-010,C01,Keterlambatan Pengiriman,case_example,Paket saya terlambat dari jadwal pengiriman.,Synthetic UAS,Draft
+CASE-011,C02,Delivered Belum Diterima,case_example,"Status paket sudah delivered, tetapi saya belum menerima paketnya.",Synthetic UAS,Draft
+CASE-012,C02,Delivered Belum Diterima,case_example,"Di tracking tertulis paket diterima, padahal barang belum sampai.",Synthetic UAS,Draft
+CASE-013,C02,Delivered Belum Diterima,case_example,Paket dinyatakan terkirim tetapi tidak ada yang menerima di rumah.,Synthetic UAS,Draft
+CASE-014,C02,Delivered Belum Diterima,case_example,Kenapa statusnya selesai padahal paket belum saya terima?,Synthetic UAS,Draft
+CASE-015,C02,Delivered Belum Diterima,case_example,"Di aplikasi sudah delivered, tapi paketnya tidak ada.",Synthetic UAS,Draft
+CASE-016,C02,Delivered Belum Diterima,case_example,Saya belum menerima barang meskipun status pengiriman sudah selesai.,Synthetic UAS,Draft
+CASE-017,C02,Delivered Belum Diterima,case_example,"Status paket sudah diterima, tetapi saya tidak tahu siapa penerimanya.",Synthetic UAS,Draft
+CASE-018,C02,Delivered Belum Diterima,case_example,"Paket tercatat sudah sampai, namun tidak ada di alamat saya.",Synthetic UAS,Draft
+CASE-019,C02,Delivered Belum Diterima,case_example,"Barang belum saya terima, tetapi tracking menunjukkan sudah terkirim.",Synthetic UAS,Draft
+CASE-020,C02,Delivered Belum Diterima,case_example,"Sistem menyatakan paket diterima, tetapi saya tidak memegang paket tersebut.",Synthetic UAS,Draft
+CASE-021,C03,Kerusakan Barang,case_example,Paket sudah sampai tetapi barang di dalamnya rusak.,Synthetic UAS,Draft
+CASE-022,C03,Kerusakan Barang,case_example,Barang yang saya terima dalam kondisi pecah.,Synthetic UAS,Draft
+CASE-023,C03,Kerusakan Barang,case_example,Kemasan paket penyok dan barang di dalamnya ikut rusak.,Synthetic UAS,Draft
+CASE-024,C03,Kerusakan Barang,case_example,Paket datang dengan kondisi basah dan barang mengalami kerusakan.,Synthetic UAS,Draft
+CASE-025,C03,Kerusakan Barang,case_example,Barang yang dikirim mengalami kerusakan saat saya terima.,Synthetic UAS,Draft
+CASE-026,C03,Kerusakan Barang,case_example,Saya menerima paket dengan kemasan sobek dan isi rusak.,Synthetic UAS,Draft
+CASE-027,C03,Kerusakan Barang,case_example,Produk di dalam paket patah ketika saya buka.,Synthetic UAS,Draft
+CASE-028,C03,Kerusakan Barang,case_example,Paket sampai dalam kondisi tidak utuh.,Synthetic UAS,Draft
+CASE-029,C03,Kerusakan Barang,case_example,Barang elektronik yang saya terima mengalami kerusakan fisik.,Synthetic UAS,Draft
+CASE-030,C03,Kerusakan Barang,case_example,Paket sudah diterima tetapi kondisi barangnya tidak baik.,Synthetic UAS,Draft
+RESP-001,C01,Keterlambatan Pengiriman,response_template,Mohon maaf atas keterlambatan pengiriman paket Bapak/Ibu. Mohon kesediaannya memberikan nomor resi agar kami dapat membantu melakukan pengecekan lebih lanjut.,Synthetic UAS,Draft
+RESP-002,C01,Keterlambatan Pengiriman,response_template,Kami memahami ketidaknyamanan Bapak/Ibu karena paket belum diterima sesuai estimasi. Mohon informasikan nomor resi untuk pengecekan status pengiriman.,Synthetic UAS,Draft
+RESP-003,C01,Keterlambatan Pengiriman,response_template,Mohon maaf paket Bapak/Ibu belum tiba sesuai estimasi. Kami memerlukan nomor resi dan informasi estimasi pengiriman untuk membantu pengecekan.,Synthetic UAS,Draft
+RESP-004,C01,Keterlambatan Pengiriman,response_template,Terima kasih telah menyampaikan kendala pengiriman. Mohon maaf atas keterlambatan yang terjadi. Mohon informasikan nomor resi paket Bapak/Ibu.,Synthetic UAS,Draft
+RESP-005,C01,Keterlambatan Pengiriman,response_template,Kami memahami kekhawatiran Bapak/Ibu terkait keterlambatan paket. Mohon kesediaannya memberikan nomor resi agar kendala tersebut dapat diperiksa lebih lanjut.,Synthetic UAS,Draft
+RESP-006,C02,Delivered Belum Diterima,response_template,Mohon maaf atas kendala paket yang berstatus telah diterima. Mohon informasikan nomor resi agar kami dapat membantu melakukan pengecekan informasi penerimaan paket.,Synthetic UAS,Draft
+RESP-007,C02,Delivered Belum Diterima,response_template,Kami memahami ketidaknyamanan Bapak/Ibu karena paket belum diterima meskipun status pengiriman telah selesai. Mohon kesediaannya memberikan nomor resi untuk pengecekan.,Synthetic UAS,Draft
+RESP-008,C02,Delivered Belum Diterima,response_template,Mohon maaf atas ketidaksesuaian status pengiriman yang Bapak/Ibu alami. Mohon informasikan nomor resi dan status penerimaan yang tertera pada pelacakan.,Synthetic UAS,Draft
+RESP-009,C02,Delivered Belum Diterima,response_template,Terima kasih telah menyampaikan kendala tersebut. Mohon maaf paket belum diterima meskipun berstatus delivered. Mohon berikan nomor resi untuk pengecekan lebih lanjut.,Synthetic UAS,Draft
+RESP-010,C02,Delivered Belum Diterima,response_template,Kami memahami kekhawatiran Bapak/Ibu terkait paket yang tercatat telah diterima. Mohon kesediaannya memberikan nomor resi agar informasi penerimaan dapat diperiksa.,Synthetic UAS,Draft
+RESP-011,C03,Kerusakan Barang,response_template,Mohon maaf atas ketidaknyamanan terkait kondisi barang yang diterima. Mohon informasikan nomor resi dan kondisi kerusakan barang untuk pengecekan lebih lanjut.,Synthetic UAS,Draft
+RESP-012,C03,Kerusakan Barang,response_template,Kami memahami kendala Bapak/Ibu terkait barang yang diterima dalam kondisi rusak. Mohon kesediaannya memberikan nomor resi serta keterangan kerusakan.,Synthetic UAS,Draft
+RESP-013,C03,Kerusakan Barang,response_template,Mohon maaf atas kondisi paket yang tidak sesuai harapan. Mohon informasikan nomor resi dan kondisi barang serta kemasan saat diterima.,Synthetic UAS,Draft
+RESP-014,C03,Kerusakan Barang,response_template,Terima kasih telah menyampaikan kendala tersebut. Kami mohon maaf atas kerusakan barang yang dialami. Mohon berikan nomor resi dan informasi mengenai kerusakan barang.,Synthetic UAS,Draft
+RESP-015,C03,Kerusakan Barang,response_template,Kami memahami ketidaknyamanan Bapak/Ibu terkait kerusakan paket. Mohon kesediaannya memberikan nomor resi serta keterangan kondisi paket agar dapat dilakukan pengecekan lebih lanjut.,Synthetic UAS,Draft
+GUIDE-001,C01,Keterlambatan Pengiriman,information_guide,Informasi awal: nomor resi dan estimasi pengiriman. Tujuan: pengecekan keterlambatan pengiriman. Larangan: menjamin tanggal kedatangan paket tanpa informasi yang terverifikasi.,Synthetic UAS,Draft
+GUIDE-002,C02,Delivered Belum Diterima,information_guide,Informasi awal: nomor resi dan status penerimaan. Tujuan: pengecekan informasi penerimaan paket. Larangan: menyatakan paket hilang tanpa bukti.,Synthetic UAS,Draft
+GUIDE-003,C03,Kerusakan Barang,information_guide,"Informasi awal: nomor resi, kondisi barang, dan kondisi kemasan. Tujuan: pengecekan kerusakan barang. Larangan: menjanjikan kompensasi atau penggantian barang tanpa dasar.",Synthetic UAS,Draft

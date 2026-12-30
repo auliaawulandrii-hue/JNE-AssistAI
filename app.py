@@ -355,30 +355,48 @@ def about_page():
 
 
 def landing_page():
-    heading("JNE Assist AI", "Layanan komplain pengiriman")
+    # Styles live on the home page only; all login and workspace screens keep their layout.
+    logo = (
+        f'<span class="landing-logo"><img src="data:image/webp;base64,{LOGO_DATA}" alt="JNE Express"></span>'
+        if LOGO_DATA else ""
+    )
+    landing_css = (BASE_DIR / "assets" / "landing.css").read_text(encoding="utf-8")
     st.markdown(
-        '<div class="hero portal-hero"><h2>Bantuan pengiriman dalam satu tempat</h2>'
-        '<p>Ajukan dan pantau keluhan pengiriman, atau masuk ke ruang kerja petugas CS.</p></div>',
+        f'<style>{landing_css}</style><div class="jne-landing-brand">{logo}'
+        '<span class="landing-brand-name">JNE <strong>Assist AI</strong></span></div>',
         unsafe_allow_html=True,
     )
-    st.markdown("#### Pilih akses")
-    customer, admin = st.columns(2, gap="medium")
-    with customer:
-        with st.container(border=True, key="portal_customer"):
-            st.markdown('<div class="role-symbol customer-symbol">💬</div>', unsafe_allow_html=True)
-            st.subheader("Pelanggan")
-            st.markdown("Chat dengan AI, ajukan tiket, dan pantau balasan CS.")
-            st.caption("Akses tamu · tanpa akun")
-            st.button("Masuk sebagai Pelanggan", key="enter_customer", type="primary",
-                      on_click=switch_role, args=("customer",), use_container_width=True)
-    with admin:
-        with st.container(border=True, key="portal_admin"):
-            st.markdown('<div class="role-symbol admin-symbol">🛡️</div>', unsafe_allow_html=True)
-            st.subheader("Admin / Customer Service")
-            st.markdown("Tangani tiket, tinjau rekomendasi AI, dan evaluasi model.")
-            st.caption("Akses khusus petugas")
-            st.button("Login Admin", key="enter_admin", on_click=switch_role,
-                      args=("admin_login",), use_container_width=True)
+    with st.container(key="landing_layout"):
+        intro, access = st.columns([1.2, 1], gap="medium", vertical_alignment="top")
+        with intro:
+            st.markdown(
+                '<section class="landing-intro">'
+                '<div class="landing-intro-copy"><h1>Butuh bantuan <span>pengiriman?</span></h1>'
+                '<p>Ceritakan kendala paket Anda kepada AI. Ajukan tiket jika perlu tindak lanjut dan pantau balasan petugas CS.</p></div>'
+                '<div class="landing-journey" aria-label="Alur bantuan pelanggan">'
+                '<div><span class="journey-dot"></span><strong>Chat dengan AI</strong><small>Respons awal</small></div>'
+                '<div><span class="journey-dot"></span><strong>Ajukan tiket</strong><small>Jika diperlukan</small></div>'
+                '<div><span class="journey-dot"></span><strong>Pantau status</strong><small>Balasan petugas</small></div>'
+                '</div></section>',
+                unsafe_allow_html=True,
+            )
+        with access:
+            with st.container(border=True, key="landing_customer"):
+                st.markdown(
+                    '<div class="landing-role-header"><h2>Pelanggan</h2><span>Tanpa akun</span></div>'
+                    '<p class="landing-role-description">Mulai percakapan, ajukan keluhan, atau pantau tiket pengiriman Anda.</p>',
+                    unsafe_allow_html=True,
+                )
+                st.button("Masuk sebagai Pelanggan", key="enter_customer", type="primary",
+                          on_click=switch_role, args=("customer",), use_container_width=True)
+            with st.container(border=True, key="landing_admin"):
+                st.markdown(
+                    '<div class="landing-role-header"><h2>Admin / CS</h2><span>Khusus petugas</span></div>'
+                    '<p class="landing-role-description">Kelola tiket, susun balasan, dan tinjau rekomendasi AI.</p>',
+                    unsafe_allow_html=True,
+                )
+                st.button("Login Admin", key="enter_admin", on_click=switch_role,
+                          args=("admin_login",), use_container_width=True)
     st.caption(SERVICE_NOTICE)
     if os.getenv("JNE_CLOUD_MODE") == "1" and os.getenv("JNE_STORAGE_MODE") == "sqlite_demo":
         st.caption("Penyimpanan sementara: tiket dapat hilang ketika server dimulai ulang.")

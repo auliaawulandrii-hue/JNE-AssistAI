@@ -33,15 +33,12 @@
   display:flex; min-height:351px; flex-direction:column;
   justify-content:space-between; gap:1.4rem;
   padding:2.25rem 2rem 1.7rem; border-radius:20px;
-  background:radial-gradient(ellipse at 98% 9%, #3b597b 0%, transparent 45%),
-             linear-gradient(136deg,#122238 15%,#1e3651 100%);
+  background-color:#14243c;
+  background-image:linear-gradient(0deg,#102136f2 0%,#102136a6 20%,transparent 53%),
+                   linear-gradient(90deg,#102136f7 0%,#102136db 36%,#10213668 64%,#1021360a 100%),
+                   var(--landing-hero-image,linear-gradient(136deg,#122238,#36516f));
+  background-size:cover; background-position:center;
   color:white; box-shadow:0 12px 30px #14243c16;
-}
-.landing-intro:before {
-  content:""; position:absolute; z-index:-1;
-  right:-75px; top:-135px; width:310px; height:310px;
-  border:1px solid #ffffff20; border-radius:50%;
-  box-shadow:0 0 0 30px #ffffff0a,0 0 0 64px #ffffff06;
 }
 .landing-intro:after {
   content:""; position:absolute; z-index:-1;
@@ -119,7 +116,10 @@
   .st-key-landing_layout [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
     flex:1 1 100%!important; width:100%!important;
   }
-  .landing-intro { min-height:0; padding:1.5rem 1.3rem; gap:1.1rem; }
+  .landing-intro { min-height:0; padding:1.5rem 1.3rem; gap:1.1rem; background-position:65% center;
+    background-image:linear-gradient(0deg,#102136f2 0%,#102136a6 25%,transparent 60%),
+      linear-gradient(90deg,#102136f5 0%,#102136b5 55%,#10213670 100%),
+      var(--landing-hero-image,linear-gradient(136deg,#122238,#36516f)); }
   .st-key-landing_customer,.st-key-landing_admin { min-height:0; }
   .landing-role-description { min-height:0; }
   .landing-headline { max-width:none; font-size:clamp(1.85rem,6vw,2.5rem); }

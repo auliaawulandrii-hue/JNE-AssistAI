@@ -361,8 +361,13 @@ def landing_page():
         if LOGO_DATA else ""
     )
     landing_css = (BASE_DIR / "assets" / "landing.css").read_text(encoding="utf-8")
+    hero_path = BASE_DIR / "assets" / "delivery_hero.webp"
+    hero_style = ""
+    if hero_path.is_file():
+        hero_data = base64.b64encode(hero_path.read_bytes()).decode("ascii")
+        hero_style = f".landing-intro{{--landing-hero-image:url(data:image/webp;base64,{hero_data});}}"
     st.markdown(
-        f'<style>{landing_css}</style><div class="jne-landing-brand">{logo}'
+        f'<style>{landing_css}{hero_style}</style><div class="jne-landing-brand">{logo}'
         '<span class="landing-brand-name">JNE <strong>Assist AI</strong></span></div>',
         unsafe_allow_html=True,
     )

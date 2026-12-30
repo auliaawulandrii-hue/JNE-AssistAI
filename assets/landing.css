@@ -229,3 +229,20 @@ body:has(.jne-login-mark) .st-key-portal_login [data-testid="stFormSubmitButton"
   body:has(.jne-login-mark) .st-key-portal_login { margin:.5rem 0 0!important; max-width:none!important; }
   .login-headline { font-size:2.45rem; }
 }
+/* Keep native input text and the password toggle readable on the photo backdrop. */
+body:has(.jne-login-mark) [data-testid="stTextInput"] [data-baseweb="input"],
+body:has(.jne-login-mark) [data-testid="stTextInput"] [data-baseweb="base-input"],
+body:has(.jne-login-mark) [data-testid="stTextInput"] input,
+body:has(.jne-login-mark) [data-testid="stTextInput"] button {
+  background:#f4f7fb!important;
+  color:#142438!important;
+  -webkit-text-fill-color:#142438!important;
+}
+body:has(.jne-login-mark) [data-testid="stTextInput"] input::placeholder {
+  color:#667588!important;
+  -webkit-text-fill-color:#667588!important;
+}
+body:has(.jne-login-mark) [data-testid="stTextInput"] button svg {
+  color:#142438!important;
+  fill:currentColor;
+}

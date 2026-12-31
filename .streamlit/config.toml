@@ -6,8 +6,5 @@ secondaryBackgroundColor = "#FFFFFF"
 textColor = "#14243C"
 font = "sans serif"
 
-[server]
-address = "127.0.0.1"
-
 [browser]
 gatherUsageStats = false

@@ -20,9 +20,10 @@ def get_collection():
     )
 
 
-def build_index():
+def build_index(rows=None):
     # Data raw tidak disentuh. Hanya ID milik KB proyek yang dikelola.
-    rows = process_knowledge_base()
+    if rows is None:
+        rows = process_knowledge_base()
     embeddings = get_embeddings()
     vectors = embeddings.embed_documents([row["content"] for row in rows])
     if len(vectors) != len(rows):

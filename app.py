@@ -1,4 +1,5 @@
 """Stage 7: Streamlit UI for the existing JNE Assist AI RAG pipeline."""
+import os
 import base64
 import re
 import secrets
@@ -121,8 +122,19 @@ def sidebar():
 
 
 def call_backend(query):
+    from src.cloud_runtime import is_cloud, ensure_index
+    if is_cloud():
+        ensure_index()
     from src.rag_pipeline import ask
     return ask(query)
+
+
+def call_ticket_followup(ticket):
+    from src.cloud_runtime import is_cloud, ensure_index
+    if is_cloud():
+        ensure_index()
+    from src.ticket_followup import analyze_followup
+    return analyze_followup(ticket)
 
 
 def submit(query, *, is_example=False, save_text=False):
@@ -154,7 +166,8 @@ def submit(query, *, is_example=False, save_text=False):
             backend_query = (prior.get("case_query", prior["query"]) + "\nDetail tambahan: " + query)[-2800:]
     with st.spinner("Mencari kategori dan template respons yang relevan…"):
         try:
-            result = call_backend(backend_query)
+            from src.ticket_analysis import analyze_ticket
+            result, _ = analyze_ticket(call_backend, backend_query)
         except Exception:
             st.session_state.notice = "Respons belum dapat dihasilkan. Periksa koneksi internet, kuota Gemini, atau indeks knowledge base, lalu coba kembali."
             return
@@ -211,7 +224,7 @@ def render_answer(answer, index):
 
 def assistant_page():
     if st.session_state.get("active_ticket") is not None:
-        ticket_ui.admin_ai_ticket(heading, call_backend)
+        ticket_ui.admin_ai_ticket(heading, call_backend, call_ticket_followup)
         return
     heading("AI Assistant", "Analisis komplain dan siapkan draf respons CS")
     if not st.session_state.messages:
@@ -350,45 +363,76 @@ def about_page():
         st.markdown("- Mendukung respons awal pelanggan dan tindak lanjut petugas CS.\n- Tiket tersimpan lokal. Sistem ini belum terhubung dengan pelacakan resi atau sistem operasional resmi JNE.\n- Knowledge base menggunakan data contoh; hindari memasukkan informasi pribadi.\n- Riwayat chat tersedia selama sesi. Isi chat disimpan hanya dengan izin pelanggan; metadata dan feedback dicatat lokal.")
 
 
-def landing_page():
-    heading("JNE Assist AI", "Layanan komplain pengiriman")
+def auth_header(login=False):
+    # Share the full-screen brand and courier illustration only between the two pre-login screens.
+    logo = (
+        f'<span class="landing-logo"><img src="data:image/webp;base64,{LOGO_DATA}" alt="JNE Express"></span>'
+        if LOGO_DATA else ""
+    )
+    landing_css = (BASE_DIR / "assets" / "landing.css").read_text(encoding="utf-8")
+    hero_path = BASE_DIR / "assets" / "delivery_mascot_scene.webp"
+    hero_style = ""
+    if hero_path.is_file():
+        hero_data = base64.b64encode(hero_path.read_bytes()).decode("ascii")
+        hero_style = f'[data-testid="stAppViewContainer"]:has(.jne-landing-brand){{--landing-hero-image:url(data:image/webp;base64,{hero_data});}}'
+    brand_class = "jne-landing-brand jne-login-mark" if login else "jne-landing-brand"
     st.markdown(
-        '<div class="hero portal-hero"><h2>Bantuan pengiriman dalam satu tempat</h2>'
-        '<p>Ajukan dan pantau keluhan pengiriman, atau masuk ke ruang kerja petugas CS.</p></div>',
+        f'<style>{landing_css}{hero_style}</style><div class="{brand_class}">{logo}'
+        '<span class="landing-brand-name">JNE <strong>Assist AI</strong></span></div>',
         unsafe_allow_html=True,
     )
-    st.markdown("#### Pilih akses")
-    customer, admin = st.columns(2, gap="medium")
-    with customer:
-        with st.container(border=True, key="portal_customer"):
-            st.markdown('<div class="role-symbol customer-symbol">💬</div>', unsafe_allow_html=True)
-            st.subheader("Pelanggan")
-            st.markdown("Chat dengan AI, ajukan tiket, dan pantau balasan CS.")
-            st.caption("Akses tamu · tanpa akun")
-            st.button("Masuk sebagai Pelanggan", key="enter_customer", type="primary",
-                      on_click=switch_role, args=("customer",), use_container_width=True)
-    with admin:
-        with st.container(border=True, key="portal_admin"):
-            st.markdown('<div class="role-symbol admin-symbol">🛡️</div>', unsafe_allow_html=True)
-            st.subheader("Admin / Customer Service")
-            st.markdown("Tangani tiket, tinjau rekomendasi AI, dan evaluasi model.")
-            st.caption("Akses khusus petugas")
-            st.button("Login Admin", key="enter_admin", on_click=switch_role,
-                      args=("admin_login",), use_container_width=True)
+
+
+def landing_page():
+    auth_header()
+    with st.container(key="landing_layout"):
+        st.markdown(
+            '<section class="landing-intro">'
+            '<div class="landing-headline" role="heading" aria-level="1">Butuh bantuan <span class="landing-title-accent">pengiriman?</span></div>'
+            '<div class="landing-description">Ceritakan kendala paket Anda. Dapatkan respons awal dari AI, ajukan tiket, dan pantau tindak lanjut petugas CS.</div>'
+            '</section>',
+            unsafe_allow_html=True,
+        )
+        customer, admin = st.columns([1, 1], gap="medium", vertical_alignment="top")
+        with customer:
+            with st.container(key="landing_customer"):
+                st.markdown(
+                    '<div class="landing-role-header"><div class="landing-role-title" role="heading" aria-level="2">Pelanggan</div><span class="landing-access-label">Tanpa akun</span></div>'
+                    '<div class="landing-role-description">Ajukan keluhan dan pantau tiket pengiriman Anda.</div>',
+                    unsafe_allow_html=True,
+                )
+                st.button("Masuk sebagai Pelanggan", key="enter_customer", type="primary",
+                          on_click=switch_role, args=("customer",), use_container_width=True)
+        with admin:
+            with st.container(key="landing_admin"):
+                st.markdown(
+                    '<div class="landing-role-header"><div class="landing-role-title" role="heading" aria-level="2">Admin / CS</div><span class="landing-access-label">Khusus petugas</span></div>'
+                    '<div class="landing-role-description">Kelola tiket dan rekomendasi balasan AI.</div>',
+                    unsafe_allow_html=True,
+                )
+                st.button("Login Admin", key="enter_admin", on_click=switch_role,
+                          args=("admin_login",), use_container_width=True)
     st.caption(SERVICE_NOTICE)
+    if os.getenv("JNE_CLOUD_MODE") == "1" and os.getenv("JNE_STORAGE_MODE") == "sqlite_demo":
+        st.caption("Penyimpanan sementara: tiket dapat hilang ketika server dimulai ulang.")
 
 
 def login_page():
-    heading("Login Admin", "Ruang kerja Customer Service")
+    auth_header(login=True)
     st.button("← Kembali ke pilihan akses", key="login_back", on_click=switch_role, args=("home",))
-    with st.container(border=True, key="portal_login"):
+    with st.container(key="portal_login"):
+        st.markdown(
+            '<div class="login-intro"><div class="login-headline" role="heading" aria-level="1">Masuk ke <span>workspace.</span></div>'
+            '<div class="login-description">Akses khusus petugas Customer Service.</div></div>',
+            unsafe_allow_html=True,
+        )
         try:
             exists = portal_store.admin_exists()
         except sqlite3.Error:
             st.error("Penyimpanan lokal tidak dapat diakses.")
             return
         if not exists:
-            if st.get_option("server.address") not in ("127.0.0.1", "localhost", "::1"):
+            if os.getenv("JNE_CLOUD_MODE") == "1" or st.get_option("server.address") not in ("127.0.0.1", "localhost", "::1"):
                 st.error("Inisialisasi admin hanya dapat dilakukan pada server lokal.")
                 return
             st.subheader("Buat password admin")
@@ -407,7 +451,6 @@ def login_page():
                     st.warning("Admin sudah disiapkan. Silakan login.")
                     st.rerun()
             return
-        st.subheader("Masuk ke workspace")
         with st.form("login_admin"):
             username = st.text_input("Username", value="admin", key="login_username", max_chars=50)
             password = st.text_input("Password", type="password", key="login_password", max_chars=128)

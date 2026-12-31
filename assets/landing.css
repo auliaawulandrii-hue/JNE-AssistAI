@@ -1,0 +1,248 @@
+/* Full-viewport landing only. Other customer/admin screens keep the existing theme. */
+[data-testid="stAppViewContainer"]:has(.jne-landing-brand) {
+  position:relative;
+  isolation:isolate;
+  background:#102136!important;
+  min-height:100dvh;
+}
+[data-testid="stAppViewContainer"]:has(.jne-landing-brand)::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background-image:var(--landing-hero-image,linear-gradient(120deg,#14243c,#39546e));
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center right;
+  filter:blur(2px);
+  transform:scale(1.012);
+}
+[data-testid="stAppViewContainer"]:has(.jne-landing-brand)::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(90deg,#102136f5 0%,#102136e8 31%,#1021369e 53%,#10213628 76%,#10213610 100%),
+             linear-gradient(0deg,#1021369c 0%,transparent 38%);
+}
+[data-testid="stAppViewContainer"]:has(.jne-landing-brand) [data-testid="stMain"] {
+  background:transparent!important;
+}
+[data-testid="stMainBlockContainer"]:has(.jne-landing-brand) {
+  width:100%;
+  max-width:none;
+  min-height:100dvh;
+  padding:3rem clamp(1.35rem,5.6vw,6rem) 2rem;
+}
+[data-testid="stMainBlockContainer"]:has(.jne-landing-brand) > [data-testid="stVerticalBlock"] {
+  gap:1.15rem;
+}
+body:has(.jne-landing-brand) [data-testid="stHeader"] { background:transparent!important; }
+body:has(.jne-landing-brand) [data-testid="stHeader"] button,
+body:has(.jne-landing-brand) [data-testid="stHeader"] a,
+body:has(.jne-landing-brand) [data-testid="stHeader"] svg {
+  color:#fff!important;
+}
+.jne-landing-brand {
+  display:flex; align-items:center; gap:.75rem;
+  padding:.15rem 0 .5rem; min-height:43px;
+}
+.landing-logo {
+  display:flex; align-items:center; justify-content:center;
+  width:116px; height:49px; flex:0 0 116px; overflow:hidden;
+}
+.landing-logo img {
+  display:block; width:100%; height:100%; object-fit:cover;
+  /* Convert the light checkerboard to black (invisible with screen blend).
+     The logo itself becomes a crisp monochrome white mark. */
+  object-position:center; filter:grayscale(1) contrast(3) invert(1);
+  mix-blend-mode:screen;
+}
+.landing-brand-name {
+  border-left:1px solid #ffffff50; padding-left:.85rem;
+  color:#ff7177; letter-spacing:-.05em; font-size:1.45rem; font-weight:800;
+}
+.landing-brand-name strong { color:#fff; font-weight:800; }
+.st-key-landing_layout {
+  max-width:min(53vw,720px);
+  width:100%;
+  margin-top:clamp(.75rem,5.8vh,4rem);
+  gap:1.9rem!important;
+}
+.landing-intro { padding:0; margin:0; background:transparent; }
+.landing-headline {
+  color:#fff!important;
+  font-size:clamp(2.65rem,4.8vw,5rem);
+  font-weight:800;
+  line-height:1.04;
+  letter-spacing:-.055em;
+  max-width:13ch;
+  text-shadow:0 2px 14px #10213622;
+}
+.landing-title-accent { color:#ff9a9e; display:block; }
+.landing-description {
+  color:#e2e9f2!important; font-size:clamp(.95rem,1.26vw,1.15rem);
+  line-height:1.66!important; max-width:39ch; margin:1.05rem 0 0!important;
+}
+.st-key-landing_layout [data-testid="stHorizontalBlock"] {
+  align-items:stretch;
+  border-top:1px solid #ffffff36;
+  padding-top:1.35rem;
+  gap:1.25rem!important;
+}
+.st-key-landing_layout [data-testid="stColumn"] { min-width:0; }
+.st-key-landing_customer,.st-key-landing_admin {
+  padding:0!important; background:transparent!important; border:0!important;
+  box-shadow:none!important; gap:.8rem!important;
+}
+.landing-role-header {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.4rem; flex-wrap:wrap;
+}
+.landing-role-title {
+  font-size:1.21rem; letter-spacing:-.025em; line-height:1.3;
+  font-weight:750; color:#fff!important;
+}
+.landing-access-label {
+  color:#cbd9e8; font-size:.71rem; font-weight:550; white-space:nowrap;
+}
+.landing-role-description {
+  color:#d5e0ed!important; font-size:.91rem; line-height:1.48!important;
+  margin:.5rem 0 .25rem!important; min-height:2.8em;
+}
+.st-key-landing_customer button,.st-key-landing_admin button {
+  min-height:2.85rem; border-radius:10px!important; font-weight:650;
+  transition:background .15s ease,box-shadow .15s ease;
+}
+.st-key-landing_customer button {
+  background:#d71920!important; border-color:#d71920!important; color:#fff!important;
+}
+.st-key-landing_customer button:hover { background:#b81018!important; border-color:#b81018!important; }
+.st-key-landing_admin button {
+  background:#ffffff08!important; border:1px solid #ffffffac!important; color:#fff!important;
+}
+.st-key-landing_admin button:hover { background:#ffffff24!important; color:white!important; }
+.st-key-landing_customer button:focus-visible,.st-key-landing_admin button:focus-visible {
+  outline:2px solid #fff; outline-offset:3px;
+}
+[data-testid="stMainBlockContainer"]:has(.jne-landing-brand) [data-testid="stCaptionContainer"],
+[data-testid="stMainBlockContainer"]:has(.jne-landing-brand) [data-testid="stCaptionContainer"] p,
+[data-testid="stMainBlockContainer"]:has(.jne-landing-brand) [data-testid="stCaptionContainer"] span {
+  color:#c1cfdf!important;
+  max-width:min(53vw,720px);
+}
+@media(max-width:950px) {
+  .st-key-landing_layout { max-width:65vw; }
+  [data-testid="stAppViewContainer"]:has(.jne-landing-brand)::before { background-position:63% center; }
+  [data-testid="stAppViewContainer"]:has(.jne-landing-brand)::after {
+    background:linear-gradient(90deg,#102136f5 0%,#102136df 43%,#10213688 76%,#10213635 100%);
+  }
+  [data-testid="stMainBlockContainer"]:has(.jne-landing-brand) [data-testid="stCaptionContainer"] { max-width:65vw; }
+}
+@media(max-width:680px) {
+  [data-testid="stMainBlockContainer"]:has(.jne-landing-brand) { padding:3rem 1.15rem 1.7rem; }
+  [data-testid="stAppViewContainer"]:has(.jne-landing-brand)::before { background-position:65% center; }
+  [data-testid="stAppViewContainer"]:has(.jne-landing-brand)::after {
+    background:linear-gradient(90deg,#102136ef 0%,#102136cf 58%,#102136a3 100%);
+  }
+  .st-key-landing_layout { max-width:none; margin-top:.8rem; gap:1.3rem!important; }
+  .landing-headline { font-size:clamp(2.15rem,8.5vw,3.2rem); }
+  .landing-description { font-size:.92rem; }
+  .st-key-landing_layout [data-testid="stHorizontalBlock"] {
+    flex-wrap:wrap!important; gap:1.25rem!important; padding-top:1rem;
+  }
+  .st-key-landing_layout [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    flex:1 1 100%!important; width:100%!important;
+  }
+  .landing-role-description { min-height:0; }
+  [data-testid="stMainBlockContainer"]:has(.jne-landing-brand) [data-testid="stCaptionContainer"],
+  [data-testid="stMainBlockContainer"]:has(.jne-landing-brand) [data-testid="stCaptionContainer"] p,
+  [data-testid="stMainBlockContainer"]:has(.jne-landing-brand) [data-testid="stCaptionContainer"] span { max-width:none; }
+}
+@media(max-width:380px) {
+  .landing-brand-name { font-size:1.18rem; }
+  .landing-logo { width:72px; flex-basis:72px; height:34px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .st-key-landing_customer button,.st-key-landing_admin button { transition:none; }
+}
+
+/* Admin sign-in uses the same image, brand, and typography as the home page.
+   The form remains native Streamlit; credentials and authentication are unchanged. */
+body:has(.jne-login-mark) .st-key-login_back button {
+  background:transparent!important; border:0!important;
+  color:#e4edf7!important; padding:.15rem 0!important;
+  font-weight:550; min-height:2rem;
+}
+body:has(.jne-login-mark) .st-key-login_back button:hover {
+  color:#fff!important; background:transparent!important; text-decoration:underline;
+}
+body:has(.jne-login-mark) .st-key-portal_login {
+  width:min(100%,440px)!important;
+  max-width:440px!important; margin:clamp(.6rem,3vh,2rem) 0 0!important;
+  padding:0!important; gap:1.2rem!important;
+  border:0!important; background:transparent!important; box-shadow:none!important;
+}
+.login-intro { margin:0 0 .2rem; }
+.login-headline {
+  font-size:clamp(2.15rem,4.2vw,3.6rem);
+  font-weight:800; line-height:1.08; letter-spacing:-.05em; color:#fff;
+}
+.login-headline span { display:block; color:#ff9a9e; }
+.login-description { color:#d8e3ef; font-size:1rem; margin:.7rem 0 .25rem; }
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stWidgetLabel"],
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stWidgetLabel"] p,
+body:has(.jne-login-mark) .st-key-portal_login h3 { color:#edf3fb!important; }
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stCaptionContainer"] {
+  color:#d7e2ef!important; max-width:none!important;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stForm"] {
+  background:transparent!important; border:0!important; padding:0!important;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="input"] {
+  background:#21364d!important; border:1px solid #a0b0c070!important;
+  border-radius:10px!important; min-height:3rem;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="base-input"],
+body:has(.jne-login-mark) .st-key-portal_login input,
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="input"] button {
+  background:transparent!important; color:#fff!important;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="input"] button svg {
+  color:#e0e9f3!important;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-baseweb="input"]:focus-within {
+  border-color:#ff9a9e!important;
+  box-shadow:0 0 0 2px #d7192033;
+}
+body:has(.jne-login-mark) .st-key-portal_login input::placeholder { color:#b8c7da!important; }
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stFormSubmitButton"] button {
+  background:#d71920!important; color:#fff!important; border-color:#d71920!important;
+  border-radius:10px!important; min-height:3rem; font-weight:650;
+}
+body:has(.jne-login-mark) .st-key-portal_login [data-testid="stFormSubmitButton"] button:hover {
+  background:#b81018!important; border-color:#b81018!important;
+}
+@media(max-width:680px) {
+  body:has(.jne-login-mark) .st-key-portal_login { margin:.5rem 0 0!important; max-width:none!important; }
+  .login-headline { font-size:2.45rem; }
+}
+/* Keep native input text and the password toggle readable on the photo backdrop. */
+body:has(.jne-login-mark) [data-testid="stTextInput"] [data-baseweb="input"],
+body:has(.jne-login-mark) [data-testid="stTextInput"] [data-baseweb="base-input"],
+body:has(.jne-login-mark) [data-testid="stTextInput"] input,
+body:has(.jne-login-mark) [data-testid="stTextInput"] button {
+  background:#f4f7fb!important;
+  color:#142438!important;
+  -webkit-text-fill-color:#142438!important;
+}
+body:has(.jne-login-mark) [data-testid="stTextInput"] input::placeholder {
+  color:#667588!important;
+  -webkit-text-fill-color:#667588!important;
+}
+body:has(.jne-login-mark) [data-testid="stTextInput"] button svg {
+  color:#142438!important;
+  fill:currentColor;
+}

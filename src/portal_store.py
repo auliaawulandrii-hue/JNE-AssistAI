@@ -3,6 +3,9 @@ import hashlib
 import hmac
 import secrets
 import sqlite3
+import os
+import tempfile
+from pathlib import Path
 from contextlib import contextmanager
 from datetime import datetime, timezone, timedelta
 from src.config import BASE_DIR
@@ -11,26 +14,41 @@ DB_PATH = BASE_DIR / "data" / "private" / "portal.sqlite3"
 ROUNDS = 600_000
 ADMIN_USERNAME = "admin"
 
+CLOUD_DB_PATH = Path(tempfile.gettempdir()) / "jne-assist-cloud" / "portal.sqlite3"
+
+def _ensure_schema(con):
+    con.execute("""CREATE TABLE IF NOT EXISTS administrators (
+        username TEXT PRIMARY KEY, salt BLOB NOT NULL,
+        password_hash BLOB NOT NULL, rounds INTEGER NOT NULL
+    )""")
+    con.execute("""CREATE TABLE IF NOT EXISTS complaints (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        conversation_id TEXT NOT NULL,
+        created_at TEXT NOT NULL, category TEXT NOT NULL,
+        query TEXT NOT NULL, response TEXT NOT NULL,
+        source_ids TEXT NOT NULL, response_time REAL,
+        is_example INTEGER NOT NULL DEFAULT 0,
+        feedback TEXT NOT NULL DEFAULT ''
+    )""")
+
 @contextmanager
 def connect():
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB_PATH, timeout=10)
+    cloud = os.getenv("JNE_CLOUD_MODE") == "1"
+    if cloud and os.getenv("JNE_STORAGE_MODE") == "postgres":
+        from src.cloud_db import connect_postgres
+        with connect_postgres() as con:
+            _ensure_schema(con)
+            yield con
+        return
+    if cloud and os.getenv("JNE_STORAGE_MODE") != "sqlite_demo":
+        raise sqlite3.OperationalError("Mode penyimpanan cloud tidak valid.")
+    path = CLOUD_DB_PATH if cloud else DB_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(path, timeout=10)
     con.row_factory = sqlite3.Row
     try:
         with con:
-            con.execute("""CREATE TABLE IF NOT EXISTS administrators (
-                username TEXT PRIMARY KEY, salt BLOB NOT NULL,
-                password_hash BLOB NOT NULL, rounds INTEGER NOT NULL
-            )""")
-            con.execute("""CREATE TABLE IF NOT EXISTS complaints (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                conversation_id TEXT NOT NULL,
-                created_at TEXT NOT NULL, category TEXT NOT NULL,
-                query TEXT NOT NULL, response TEXT NOT NULL,
-                source_ids TEXT NOT NULL, response_time REAL,
-                is_example INTEGER NOT NULL DEFAULT 0,
-                feedback TEXT NOT NULL DEFAULT ''
-            )""")
+            _ensure_schema(con)
             yield con
     finally:
         con.close()
